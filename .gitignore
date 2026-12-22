@@ -1,0 +1,15 @@
+# Binaries
+/bin/
+/dist/
+tools/mediaart/bin/
+tools/mediaart/obj/
+# Go
+*.test
+*.out
+coverage.out
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.txt

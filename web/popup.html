@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Media Controller</title>
+    <link rel="icon" href="/ui/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ui/popup.css" />
+  </head>
+  <body>
+    <main class="widget">
+      <section class="card">
+        <div class="card-top">
+          <div class="meta">
+            <div class="player-row">
+              <span id="status" class="status-dot"></span>
+              <span id="player" class="player-name">default</span>
+            </div>
+            <div id="title" class="title">Untitled</div>
+            <div id="artist" class="artist">—</div>
+          </div>
+
+          <div class="art-wrap">
+            <img id="art" alt="Album art" />
+            <div id="art-fallback" class="art-fallback">♪</div>
+          </div>
+        </div>
+
+        <div class="seek-row">
+          <span id="pos" class="time">0:00</span>
+          <input
+            id="seek"
+            class="seek-slider"
+            type="range"
+            min="0"
+            max="0"
+            value="0"
+            disabled
+            aria-label="Seek position"
+          />
+          <span id="dur" class="time">—</span>
+        </div>
+
+        <div class="controls">
+          <button id="prev" class="ctrl-btn" type="button" aria-label="Previous track">⏮</button>
+          <button id="play-pause" class="ctrl-btn" type="button" aria-label="Play or pause">⏯</button>
+          <button id="next" class="ctrl-btn" type="button" aria-label="Next track">⏭</button>
+        </div>
+
+        <div class="volume-row" data-volume-row>
+          <label for="volume" class="vol-label">Player</label>
+          <input
+            id="volume"
+            class="vol-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+            aria-label="Player volume"
+          />
+          <span id="vol-pct" class="vol-pct">100%</span>
+          <span id="vol-source" class="vol-source"></span>
+        </div>
+      </section>
+
+      <section id="sys-vol-row" class="w11-vol hidden" data-sys-volume-row>
+        <button
+          id="sys-mute"
+          class="w11-vol-icon"
+          type="button"
+          title="Toggle Mute"
+          aria-label="Toggle system mute"
+        >
+          🔊
+        </button>
+        <div class="w11-vol-body">
+          <div class="w11-vol-meta">
+            <span id="sys-vol-source" class="w11-vol-device">Headphones</span>
+            <span id="sys-vol-pct" class="w11-vol-pct">0%</span>
+          </div>
+          <input
+            id="sys-volume"
+            class="w11-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="1"
+            disabled
+            aria-label="System volume"
+          />
+        </div>
+      </section>
+
+      <div id="error" class="error hidden" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="/ui/popup.js"></script>
+  </body>
+</html>
